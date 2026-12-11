@@ -1,3 +1,6 @@
+import com.example2.Coche;
+import com.example2.Modelo;
+
 void main() {
 	
 	/**
@@ -50,6 +53,95 @@ void main() {
 	else 
 		IO.println("No tienen el mismo contenido");
 	
+	/* Los MODIFICADORES DE ACCESO 
+	 * 
+	 * 1- public
+	 * 2- private
+	 * 3- protected
+	 * 4- package private (privado del paquete) (por defecto) */
+	
+	Coche coche1 = new Coche();
+	
+	// Asignarle un nombre al propietario del coche
+	
+	/* El modificador de acceso privado (private) implica que el elemento
+	 * (variable miembro o metodo de la clase) solamente puede ser accedido
+	 * dentro de la propia clase, fuera de la clase NI tan siquiera por
+	 * una instancia de la misma clase */
+	
+	/* IMPORTANTE !!!
+	 * 
+	 * Una clase bien diseñada es aquella que tiene todas sus propiedades 
+	 * con modificador de acceso private y que solamente se relaciona con el
+	 * mundo exterior a través de metodos publicos, denominados getter and
+	 * setter, que acceden a dichas propiedes privadas */
+	
+	coche1.setMarca("Renault");
+	
+	/* Para establecer el propietario del coche
+	 * 
+	 * */
+
+	// VARIANTE # 1. Instanciando un objeto Persona, previamente
+	// y pasandolo como parametro al metodo publico setPropietario.
+	Persona propietarioCoche1 = new Persona();
+	
+	// Intentamos agregar un nombre al propietario del coche1,
+	// y hemos podido porque estamos en el mismo paquete que la
+	// clase persona
+	propietarioCoche1.nombre = "Eliso";
+	
+	coche1.setPropietario(propietarioCoche1);
+	
+	// Definir el modelo del coche 1
+	coche1.setModelo(Modelo.RAFALE);
+	
+	
+	IO.print("Datos del coche 1");
+	IO.print(coche1);
+	
+	
+	
+	// VARIANTE # 2. Pasando directamente el objeto Persona al metodo
+	// setPropietario, sin instanciar o crear el objeto previamente.
+	Coche coche2 = new Coche();
+	
+	coche2.setPropietario(new Persona("Julian", 1.70));
+	
+	/* Cuando se va a declarar una variable, si el compilador puede 
+	 * inferir el tipo de dato de dicha variable, es preferible a especificar
+	 * explicitamente el tipo de dato, y aqui les presentamos la palabra
+	 * reservada var, que no es de Java 8 si no de versiones posteriores */
+	
+	var coche3 = new Coche();
+	
+	
+	
+	
+	
+	
 	
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	
